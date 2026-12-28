@@ -1067,8 +1067,9 @@ function openSave(){save();const b=panel('ذخیره‌ی بازی');
 note(b,'بازی خودکار روی همین گوشی ذخیره می‌شود.');
 if(SERVER){note(b,cloudOK?'نسخه‌ی پشتیبان روی سرور هم هست. این کد را جایی یادداشت کن:':'هنوز به سرور ذخیره وصل نشده‌ایم.');{const c=el('div',pretty(st.sid),'code');c.style.fontSize='20px';b.append(c)}
 btn(b,'کپی کد',()=>navigator.clipboard?.writeText(pretty(st.sid)).then(()=>say('کپی شد'),()=>{}));
-const i=el('input');i.placeholder='کد پشتیبان برای برگرداندن';i.dir='ltr';b.append(i);const info=el('p','');
-btn(b,'برگرداندن با کد',async()=>{const id=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(id.length!==12){info.textContent='کد ۱۲ حرف و عدد است.';return}
+const i=el('input');i.placeholder='کد یا متن پشتیبان';i.dir='ltr';b.append(i);const info=el('p','');
+btn(b,'برگرداندن با کد',async()=>{const raw=i.value.replace(/\s/g,'');if(raw.length>40){try{const d=JSON.parse(decodeURIComponent(escape(atob(raw))));delete d.sid;d.updated=Date.now();if(!adopt(d))throw 0;dirty=true;push();close_();say('پیشرفتت برگشت!',4)}catch(e){info.textContent='این متن کامل یا درست نیست.'}return}
+const id=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(id.length!==12){info.textContent='کد ۱۲ حرف و عدد است.';return}
 info.textContent='در حال دریافت...';try{const d=await pull(id);if(!d){info.textContent='با این کد چیزی پیدا نشد.';return}d.sid=id;cloudOK=true;if(adopt(d)){close_();say('پیشرفتت برگشت!',4)}}catch(e){info.textContent='دریافت نشد. دوباره بزن.'}},'w');b.append(info)}
 else{note(b,'برای پشتیبان، متن زیر را کپی کن و جایی نگه دار:');const t=el('input');t.value=btoa(unescape(encodeURIComponent(JSON.stringify(st))));t.dir='ltr';t.readOnly=true;t.onclick=()=>t.select();b.append(t);
 btn(b,'کپی پشتیبان',()=>navigator.clipboard?.writeText(t.value).then(()=>say('کپی شد'),()=>{t.select()}));
