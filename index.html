@@ -34,7 +34,7 @@ button{border:0;border-radius:12px;font:bold 14px Tahoma,sans-serif;color:#fff;b
 #veil.low .grid button{width:38px!important;height:38px!important;font-size:18px!important}
 #big{position:fixed;inset:0;background:#1d1430e6;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #bigc{width:min(96vw,76vh);height:min(96vw,76vh);border-radius:16px;background:#8ccb6a;touch-action:none}
-#run{right:20px;bottom:116px;width:58px;height:58px;background:#2f9e6a}
+#run{touch-action:none;right:20px;bottom:116px;width:58px;height:58px;background:#2f9e6a}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cards button{margin:0;background:#f4efff;color:#2b2140;padding:8px 2px;font-size:12px;border:2px solid #e2d8f5}
 .cards img{display:block;width:100%}
 .cards i{display:block;font-style:normal;font-size:34px;line-height:1.3}
@@ -623,7 +623,7 @@ const i=el('input');i.placeholder='پیام کوتاه';i.maxLength=60;b.append(
 /* ---------- running, big map, guide arrow ---------- */
 let running=false,bigOpen=false,goSeat=null;
 function runUI(){$('run').style.background=running?'#e0493c':'#2f9e6a';$('run').setAttribute('aria-pressed',running)}
-$('run').onclick=()=>{if(!running&&st.energy<=20)return say('خسته‌ای. اول چیزی بخور');running=!running;riding=false;runUI();say(running?'دویدن: انرژی تندتر مصرف می‌شود':'راه رفتن',2)};
+$('run').onpointerdown=e=>{e?.preventDefault?.();if(!running&&st.energy<=20)return say('خسته‌ای. اول چیزی بخور');running=!running;riding=false;runUI();say(running?'دویدن: انرژی تندتر مصرف می‌شود':'راه رفتن',2)};
 const POI=[...places.map(p=>[p.bx,p.bz,p.name,'#d9483b']),...homes.map((h,i)=>[h.bx,h.bz,'خانه‌ی '+fa(i+1),'#c98a3a']),...myHomes.map((h,i)=>[h.x,h.z,'خانه‌ی تو '+fa(i+1),'#7b46b4']),
 [0,0,'میدان','#5ec4ee'],[51,56,'ماهیگیری','#2f7fd6'],[60,-55,'تیراندازی','#2f7fd6'],[-52,-48,'پنالتی','#2f7fd6'],[-62,-62,'فوتبال','#3f8a58'],[18,18,'میز بازی','#2f9e6a'],[-60,58,'باغچه','#8a5a36'],[-32,66,'مرغدانی','#d9604a']];
 const bc=$('bigc').getContext('2d'),BK=900/168,BX=v=>450+v*BK;
@@ -1209,7 +1209,7 @@ SKINS.push({n:'پرنده‌ی آسمان',p:600,hat:'band',col:[0x5ad1e6,0x2f8f
 const _wear=wear;wear=(rig,i)=>{_wear(rig,i);if(SKINS[rig.skin].wings){const w=grp(rig.torso,0,.4,-.34);rig.acc.push(w);rig.wings=[-1,1].map(s=>{const p=grp(w,s*.1,0,0);for(let k=0;k<4;k++)mesh(S(.3),F(k%2?0xffffff:0xbfeaff,60),p,s*(.3+k*.27),.12-k*.13,0,1.5-k*.18,.55,.12).rotation.z=s*(.35-k*.12);return p})}else rig.wings=null};
 let flying=false,flyEnd=0,flyNext=0;
 function land(){flying=false;collide(st,.5)}
-$('fly').onclick=()=>{if(flying)return land();if(now<flyNext)return say('بال‌ها هنوز خسته‌اند: '+fa(Math.ceil(flyNext-now))+' ثانیه');if(mode&&mode!=='cheer'||driving||duel)return say('الان نمی‌شود');flying=true;riding=false;mode='';flyEnd=now+10;flyNext=now+60;tone(400,.5,.15,'sine',0,1200)};
+$('fly').onpointerdown=e=>{e?.preventDefault?.();if(flying)return land();if(now<flyNext)return say('بال‌ها هنوز خسته‌اند: '+fa(Math.ceil(flyNext-now))+' ثانیه');if(mode&&mode!=='cheer'||driving||duel)return say('الان نمی‌شود');flying=true;riding=false;mode='';flyEnd=now+10;flyNext=now+60;tone(400,.5,.15,'sine',0,1200)};
 function flyTick(){if(flying&&(power()!=='fly'||now>=flyEnd||driving||mode))land();const e=$('fly');e.style.display=power()==='fly'&&!duel?'block':'none';
 const t=flying?'فرود '+fa(Math.ceil(flyEnd-now)):now<flyNext?'⏳'+fa(Math.ceil(flyNext-now)):'🪽 پرواز';if(e.textContent!==t)e.textContent=t;
 const rigs=[me,...(online?[...online.peers.values()].map(p=>p.rig):[])];for(const r of rigs)if(r.wings){const up=r.body.position.y>.6,a=Math.sin(now*(up?13:2))*(up?.7:.12);r.wings[0].rotation.y=a;r.wings[1].rotation.y=-a}}
