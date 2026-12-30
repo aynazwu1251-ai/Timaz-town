@@ -408,14 +408,14 @@ const beacon=mesh(new T.CylinderGeometry(1.3,1.3,9,20,1,true),new T.MeshBasicMat
 /* bicycle */
 const bike=grp(me.hero,0,0,0);for(const z of[-.75,.75]){const w=mesh(new T.TorusGeometry(.48,.07,8,24),M(0x22222a),bike,0,.55,z);w.rotation.y=PI/2}
 for(const[y,z,l,a]of[[.85,0,1.5,0],[.75,-.4,.9,.8],[.75,.4,.9,-.8],[1.2,.68,1,-.25]]){const b=mesh(Bx(.09,.09,l),M(0xe0453a),bike,0,y,z);b.rotation.x=a}
-mesh(Bx(.3,.1,.5),M(0x22222a),bike,0,1.42,-.27);mesh(Bx(.07,.62,.07),M(0x22222a),bike,0,1.1,-.27);
-bike.name='bike';const CRANK={y:.56,z:.14,r:.2};for(const[i,z]of[[0,-.75],[1,.75]]){const w=grp(bike,0,.55,z);w.name='wheel'+i;for(const a of[0,PI/4,PI/2,PI*3/4])mesh(Bx(.025,.9,.025),M(0xc7ccd6),w).rotation.x=a}
+mesh(Bx(.3,.1,.5),M(0x22222a),bike,0,1.6,-.27);mesh(Bx(.07,.8,.07),M(0x22222a),bike,0,1.18,-.27);mesh(Bx(.09,.42,.09),M(0xe0453a),bike,0,.66,.14);mesh(Bx(.07,.3,.07),M(0x22222a),bike,0,1.72,.55);
+bike.name='bike';const CRANK={y:.46,z:.14,r:.2};for(const[i,z]of[[0,-.75],[1,.75]]){const w=grp(bike,0,.55,z);w.name='wheel'+i;for(const a of[0,PI/4,PI/2,PI*3/4])mesh(Bx(.025,.9,.025),M(0xc7ccd6),w).rotation.x=a}
 {const c=grp(bike,0,CRANK.y,CRANK.z);c.name='crank';mesh(Cy(.13,.13,.05,18),M(0xc7ccd6),c).rotation.z=PI/2;for(const[i,x,k]of[[0,.19,1],[1,-.19,-1]]){mesh(Bx(.04,CRANK.r,.06),M(0x3a3a44),c,x*.7,k*CRANK.r/2,0);const p=grp(c,x,k*CRANK.r,0);p.name='pedal'+i;mesh(Bx(.2,.06,.26),M(0x22222a),p)}}
 /* legs follow the pedals: two-bone reach from the hip to each pedal */
 function cycle(rig,P,s){const a=.69,b=.85,hy=1.55+P.ay,hz=-.2;for(let i=0;i<2;i++){const f=s+i*PI,dz=CRANK.z+CRANK.r*Math.sin(f)-.04-hz,dy=hy-(CRANK.y+CRANK.r*Math.cos(f)+.03),d=Math.min(a+b-.01,Math.hypot(dz,dy)),bend=Math.acos(Math.max(-1,Math.min(1,(d*d-a*a-b*b)/(2*a*b))));
 P.lx[i]=-(Math.atan2(dz,dy)+Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend)));P.kn[i]=bend;P.ax[i]=-.5;P.ex[i]=-1.25;P.az[i]=i?-.06:.06}
 const bk=rig.hero.getObjectByName?.('bike');if(!bk)return;const c=bk.getObjectByName('crank');if(c)c.rotation.x=s;for(let i=0;i<2;i++){const p=bk.getObjectByName('pedal'+i),w=bk.getObjectByName('wheel'+i);if(p)p.rotation.x=-s;if(w)w.rotation.x=s*1.7}}
-mesh(Bx(.9,.08,.08),M(0x22222a),bike,0,1.7,.55);bike.visible=false;
+mesh(Bx(.9,.08,.08),M(0x22222a),bike,0,1.87,.55);bike.visible=false;
 /* jobs: st.job is a home index for delivery; waiter work lives in wjob */
 let wjob=null,order=null,held=null;
 function ui(){$('coins').textContent='سکه: '+fa(st.coins);
@@ -465,7 +465,7 @@ return null}
 function sleep(h){const can=Date.now()-st.sleptAt>240000;if(can){st.sleptAt=Date.now();st.energy=Math.min(EMAX,st.energy+35)}mode='sleep';mt=now;riding=false;st.x=h.x-4.3;st.z=h.z+.35;heading=PI;say(can?'یک چرت خوب... ۳۵ انرژی':'تازه خوابیده بودی؛ برای انرژی بیشتر غذا بخور',3)}
 /* shared pose for me and friends */
 function pose(rig,m,c,moving,w,air){const P={ay:0,lx:[0,0],kn:[0,0],ax:[0,0],az:[.13,-.13],ex:[-.12,-.12],hx:0};let mo=0,happy=0;rig.food.visible=false;
-if(m==='bike'){P.ay=-.04;cycle(rig,P,w*.6)}
+if(m==='bike'){P.ay=.14;cycle(rig,P,w*.6)}
 else if(m==='sit'||m==='sitEat'||m==='lounge'){P.lx=[-1.5,-1.5];P.kn=[1.5,1.5];P.ay=-.6;P.ax=[-.3,-.3];P.ex=[-1,-1];if(m==='sitEat'){const u=Math.abs(Math.sin(c*3.5));P.ax[1]=-.4-.8*u;P.ex[1]=-1-.7*u;mo=u>.6}}
 else if(moving&&!air){for(let i=0;i<2;i++){const s=Math.sin(w+i*PI);P.lx[i]=s*.6;P.kn[i]=Math.max(0,-Math.cos(w+i*PI));P.ax[i]=-s*.55;P.ex[i]=-.45}P.ay=(Math.abs(Math.cos(w))-1)*.07}
 else if(air){P.lx=[-.45,-.1];P.kn=[.9,.5];P.az=[1.2,-1.2]}
