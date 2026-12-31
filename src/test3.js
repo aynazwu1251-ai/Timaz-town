@@ -21,4 +21,5 @@ st.x=myHomes[0].x+2.2;st.z=myHomes[0].z-4.6;mode='';run(3);
 hunt={i:0,shared:false,at:now};run(5);hunt=null;run(2);
 st.opened[0]=Date.now()-130000;tick();T3('chest gone',chests[0].gone&&chests[0].col[0]===9999);st.opened[0]=Date.now()-3600000;tick();T3('chest back',!chests[0].gone&&chests[0].col[0]===chests[0].x);
 st.furn={roof:1,wall:1,win:1};showHomes();st.x=myHomes[0].x;st.z=myHomes[0].z;mode='';for(const c of[0,1.5,3,4.5]){st.cam=c;run(3)}
+leave();mode='';for(let i=0;i<60;i++){st.energy=100;openFishing();fsh.phase='bite';pull_();close_()}T3('album',Object.keys(st.album).length>3);openAlbum();close_();mode='';st.x=STOPS[0][1];st.z=STOPS[0][2];T3('busact',action()[0].includes('اتوبوس'));openBus();takeBus(2);run(120);T3('bus',mode===''&&Math.abs(st.x-STOPS[2][1])<1);st.x=bells[0].x;st.z=bells[0].z;const ba=action();T3('bell',ba&&ba[0].includes('زنگ'));ba[1]();openFun();close_();
 console.log('t3 ok');
