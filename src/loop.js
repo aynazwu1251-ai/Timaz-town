@@ -38,7 +38,7 @@ let last=0,sendT=0,mapT=0,lastSent='',sentAt=0;
 function frame(ms){requestAnimationFrame(frame);try{step(ms)}catch(e){oops(e)}}
 function step(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;now=ms/1000;
 let ix=joy.x+((keys.KeyD||keys.ArrowRight)?1:0)-((keys.KeyA||keys.ArrowLeft)?1:0),iy=joy.y+((keys.KeyS||keys.ArrowDown)?1:0)-((keys.KeyW||keys.ArrowUp)?1:0);
-let mag=Math.min(1,Math.hypot(ix,iy));if(mag<.12||panelOpen||mode==='eat'||mode==='sit'||mode==='table'||mode==='cook'||mode==='fish'||mode==='ride'||mode==='rest'||mode==='bathing'||mode==='piano'||mode==='fall'||mode==='bus'||bigOpen||goSeat)mag=0;
+let mag=Math.min(1,Math.hypot(ix,iy));if(mag<.12||panelOpen||mode==='eat'||mode==='sit'||mode==='table'||mode==='cook'||mode==='fish'||mode==='ride'||mode==='rest'||mode==='bathing'||mode==='piano'||mode==='fall'||mode==='bus'||mode==='boat'||mode==='boatride'||bigOpen||goSeat)mag=0;
 if(running&&st.energy<=20){running=false;runUI();say('خسته‌ای، نمی‌توانی بدوی. چیزی بخور')}
 if(mag){if(mode==='sleep'){st.x+=1.9;st.z+=1.6}if(mode==='cheer'||mode==='sleep'||mode==='lounge'||EMO.includes(mode))mode='';const s=Math.sin(st.cam),c=Math.cos(st.cam),mx=c*ix+s*iy,mz=-s*ix+c*iy,l=Math.hypot(mx,mz);
 /* tired means slower, never stopped; the bike ignores energy */
