@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>شهر تایماز</title>
+<meta name="claude:search" content="بازی سه‌بعدی جهان‌باز «شهر تایماز» برای گوشی، با رستوران، سوپرمارکت، خانه، باغچه، ماهیگیری و مینی‌گیم. با دسته‌ی لمسی بازی می‌شود و در نسخه‌ی سرور اتاق آنلاین دارد.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#9fd4f5;font-family:Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.p{position:fixed;background:rgba(255,255,255,.9);color:#2b2140;border-radius:14px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0002}
+#stat{top:8px;right:8px;width:128px}
+.bar{height:8px;background:#ddd5ea;border-radius:4px;margin-top:4px;overflow:hidden}#fill{height:100%}
+#map{position:fixed;top:8px;left:8px;width:112px;height:112px;border-radius:14px;border:3px solid #fff;background:#8ccb6a}
+#hfill{height:100%;background:#ff8a3d}
+#wfill{height:100%;background:#3fa9f5}
+#task{top:168px;right:8px;width:128px;font-size:12px}
+#msg{top:188px;left:50%;transform:translateX(-50%);width:max-content;max-width:84%;text-align:center;font-size:14px;pointer-events:none}
+#msg:empty,#task:empty{display:none}
+#joy{position:fixed;left:18px;bottom:24px;width:116px;height:116px;border-radius:50%;background:#ffffff4d;border:2px solid #fff;touch-action:none}
+#knob{position:absolute;left:33px;top:33px;width:50px;height:50px;border-radius:50%;background:#fff;pointer-events:none}
+button{border:0;border-radius:12px;font:bold 14px Tahoma,sans-serif;color:#fff;background:#7b46b4;padding:10px 12px;touch-action:manipulation}
+.rnd{position:fixed;border-radius:50%;padding:0;box-shadow:0 3px 8px #0004}
+#jump{right:18px;bottom:30px;width:74px;height:74px}
+#act{right:102px;bottom:92px;width:86px;height:86px;background:#ff7d1f;display:none}
+#side{position:fixed;left:8px;top:166px;display:flex;flex-direction:column;gap:6px}
+#side button{background:#fffffff0;color:#2b2140;padding:8px 6px;width:60px;font-size:12px;box-shadow:0 2px 6px #0002}
+#veil{position:fixed;inset:0;background:#1d143066;display:none;align-items:center;justify-content:center;z-index:5}
+#panel{background:#fff;color:#2b2140;border-radius:18px;padding:14px;width:min(88vw,360px);max-height:84vh;overflow:auto;text-align:center;font-size:14px}
+#panel h3{margin:0 0 10px;font-size:17px}#panel p{margin:8px 0}
+#panel button{margin:4px}#panel button.w{display:block;width:100%;margin:6px 0}
+#panel button.x{background:#8a8499}
+#panel input{font:16px Tahoma;padding:10px;border-radius:10px;border:2px solid #cfc6e0;width:100%;box-sizing:border-box;text-align:center;margin:4px 0;user-select:text;-webkit-user-select:text}
+#veil.low{align-items:flex-end;background:transparent}#veil.low #panel{max-height:44vh;width:100%;border-radius:18px 18px 0 0;background:#fffffff2}
+#veil.low .grid button{width:38px!important;height:38px!important;font-size:18px!important}
+#big{position:fixed;inset:0;background:#1d1430e6;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#bigc{width:min(96vw,76vh);height:min(96vw,76vh);border-radius:16px;background:#8ccb6a;touch-action:none}
+#run{touch-action:none;right:20px;bottom:116px;width:58px;height:58px;background:#2f9e6a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cards button{margin:0;background:#f4efff;color:#2b2140;padding:8px 2px;font-size:12px;border:2px solid #e2d8f5}
+.cards img{display:block;width:100%}
+.cards i{display:block;font-style:normal;font-size:34px;line-height:1.3}
+.p{border:2px solid #fff;background:linear-gradient(#ffffff,#f1eaff)}
+button{background-image:linear-gradient(#ffffff40,#ffffff00 55%,#00000018);border-bottom:3px solid #0003}button:active{transform:translateY(2px);border-bottom-width:1px}
+#side{gap:4px}#side button{border:2px solid #fff;border-bottom:3px solid #cdbfee;padding:6px 4px}
+.rnd{border:3px solid #fff}#map{box-shadow:0 3px 10px #0004}#panel{border:3px solid #cdbfee;box-shadow:0 10px 30px #0005}
+#panel h3{background:linear-gradient(90deg,#7b46b4,#d9569b);color:#fff;border-radius:12px;padding:8px}
+#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(#3f2a78,#c2588f 60%,#ffb46b)}
+#splash h1{font-size:40px;margin:8px 0;text-shadow:0 4px 0 #0004}#splash .logo{font-size:84px}#splash button{font-size:20px;padding:14px 40px;border-radius:40px;background-color:#2f9e6a}
+#goal{position:fixed;top:128px;left:8px;max-width:128px;text-align:center;background:#ffffffe6;border-radius:12px;padding:2px 12px;font-weight:bold;font-size:11px;color:#2b2140;pointer-events:none;white-space:normal}#goal:empty{display:none}
+#splash input{width:220px;text-align:center;font-size:18px;padding:10px;border-radius:30px;border:0;margin:0 0 12px;color:#2b2140;background:#fff}
+#bPhone{right:14px;bottom:250px;width:52px;height:52px;background:#2b2140;font-size:18px}
+#bPhone.ring{animation:ring .5s infinite;background:#e0393c}@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg) scale(1.15)}75%{transform:rotate(18deg) scale(1.15)}}
+#fly{right:18px;bottom:184px;width:60px;height:60px;background:#2f8fae;display:none;font-size:11px}
+#fire{right:104px;bottom:94px;width:90px;height:90px;background:#e0393c;display:none;font-size:18px;touch-action:none}
+#duelhud{display:none;top:128px;left:50%;transform:translateX(-50%);width:220px;text-align:center;z-index:3}#dme{height:100%;background:#3fb56b}#dfoe{height:100%;background:#e0393c}#dquit{padding:4px 14px;margin-top:4px;background:#8a8499}
+.piano{display:flex;gap:3px;direction:ltr}#panel .piano button{flex:1;height:110px;margin:0;padding:0;background:#fff;color:#2b2140;border:2px solid #2b2140;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;touch-action:none}#panel .piano button.on{background:#ffd23d}
+.sms{padding:6px 10px;border-radius:12px;text-align:right}.sms.me{background:#d9f7d0}.sms.them{background:#e8e2ff}.sms.sys{background:#fff0c2}
+#veil.ph #panel{width:min(78vw,300px);min-height:min(74vh,520px);border:10px solid #17141f;border-radius:38px;background:linear-gradient(160deg,#dbe7ff,#f3e4ff 60%,#ffe6d6);box-shadow:0 12px 40px #0008}
+#veil.ph #panel h3{width:90px;height:16px;margin:-6px auto 6px;padding:0;background:#17141f;border-radius:0 0 12px 12px;position:sticky;top:-14px;z-index:2}
+html,body{overscroll-behavior:none}#panel{overscroll-behavior:contain}
+#compass{position:fixed;top:48px;left:45%;transform:translateX(-50%);width:66px;text-align:center;pointer-events:none;display:none}#compass canvas{width:56px;height:56px}#compass div{font:bold 11px Tahoma;background:#ffffffe6;border-radius:8px;color:#2b2140}
+#fire{touch-action:none}
+#acts{position:fixed;right:102px;bottom:186px;display:flex;flex-direction:column-reverse;gap:6px;align-items:center}#fire{touch-action:none}
+#acts button{background:#ff9a3d;min-width:92px;border:2px solid #fff;font-size:13px;padding:7px 10px}
+.pbar{direction:ltr;font-weight:bold;font-size:13px;padding:2px 8px;margin-bottom:8px;white-space:pre}.pbar.low{color:#e0393c}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;margin-top:10px}#panel .apps button{background:none;border:0;color:#2b2140;margin:0;padding:0;font-size:11px}
+.apps i{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin:0 auto 4px;border-radius:16px;font-size:28px;font-style:normal;box-shadow:0 3px 8px #0003}
+#panel button.back{background:#8a8499;padding:4px 12px}.dead{font-size:18px;font-weight:bold;margin-top:60px!important}.money{font-size:20px;font-weight:bold}
+.cell{height:34px;border:3px solid #2b2140;border-radius:8px;overflow:hidden;direction:ltr}.cell div{height:100%}
+a.save{display:block;margin:8px 0;padding:10px;border-radius:12px;background:#2f9e6a;color:#fff;font-weight:bold;text-decoration:none}
+.bankcard{background:linear-gradient(135deg,#1f3a8a,#7b46b4);color:#fff;border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 4px 10px #0004}
+.bankcard small,.bankcard span{display:block;text-align:right}.bankcard b{display:block;direction:ltr;font-size:17px;letter-spacing:1px;margin:10px 0}
+#panel button.drop{background:#8a6a4a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:4px 0;text-align:right}
+.grid{display:grid;gap:4px;direction:ltr;margin:8px auto;width:max-content}
+.grid button{width:42px;height:42px;padding:0;margin:0!important;background:#dbeafe;color:#2b2140;font-size:20px;border-radius:8px}
+#panel canvas{width:100%;border-radius:12px;touch-action:none;background:#bfe6ff}
+.code{font:bold 34px monospace;letter-spacing:6px;direction:ltr;user-select:all;-webkit-user-select:all}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<canvas id="map" width="224" height="224" aria-label="نقشه‌ی کوچک"></canvas>
+<div class="p" id="stat"><div id="coins"></div><div id="lv"></div><div id="entext"></div><div class="bar"><div id="fill"></div></div><div id="wtext"></div><div class="bar"><div id="wfill"></div></div><div id="htext"></div><div class="bar"><div id="hfill"></div></div></div>
+<div class="p" id="task"></div>
+<div class="p" id="msg" aria-live="polite"></div>
+<div id="side">
+<button id="bOrder">سفارش</button><button id="bBag">کوله</button><button id="bMis">ماموریت</button><button id="bBike">دوچرخه</button><button id="bChat">گفتگو</button><button id="bNet">آنلاین</button><button id="bSave">ذخیره</button><button id="bMore">بیشتر</button><button id="bFun">تفریح</button>
+</div>
+<div id="joy"><div id="knob"></div></div>
+<button class="rnd" id="jump">پرش</button>
+<button class="rnd" id="act"></button>
+<button class="rnd" id="run" aria-pressed="false">دویدن</button>
+<div id="big"><canvas id="bigc" width="900" height="900" aria-label="نقشه‌ی بزرگ شهر"></canvas><div><button id="wayOff">پاک کردن مقصد</button> <button id="bigX">بستن نقشه</button></div></div>
+<div id="veil"><div id="panel"></div></div>
+<div id="goal"></div><div id="compass"><canvas id="cpc" width="112" height="112"></canvas><div id="cpt"></div></div><div id="acts"></div>
+<button id="bPhone" class="rnd">📱</button><button id="fly" class="rnd"></button><button id="fire" class="rnd">شلیک</button>
+<div id="duelhud" class="p"><div class="bar"><div id="dme"></div></div><div class="bar"><div id="dfoe"></div></div><div id="dtext"></div><button id="dquit">خروج</button></div>
+<div id="splash"><div class="logo">🏡</div><h1>شهر تایماز</h1><p>بگرد، کار کن، خانه‌ات را بساز و با دوستانت بازی کن</p><input id="nm" maxlength="12" placeholder="اسمت را بنویس"><button id="go">بزن بریم ▶</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>

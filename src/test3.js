@@ -1,0 +1,24 @@
+run(5);st.coins=5000;st.furn={sofa:1,tv:1,bath:1,piano:1,tap:1,fire:1,stove:1};st.bag={apple:2,cup:1};showHomes();
+const T3=(n,c)=>{if(!c)throw Error('t3 '+n)};
+ws={readyState:1,room:'ABCDE',sent:[],send(s){this.sent.push(JSON.parse(s))},close(){}};
+receive({t:'welcome',id:'me',slot:1,peers:[{id:'f',slot:0}]});close_();
+T3('house',myN()===1&&Math.abs(st.x-13)<3);T3('mine shows',myHomes[1].f.sofa.visible&&myHomes[1].f.bath.visible);T3('bag',st.bag.apple===2);
+receive({t:'pos',from:'f',x:st.x+1,z:st.z,r:0,y:0,m:'',n:'رضا',c:1,k:0,gw:'',ph:1,ht:1,hn:0,f:{sofa:1}});
+T3('friend house',myHomes[0].f.sofa.visible&&!myHomes[0].f.bath.visible&&myHomes[1].f.bath.visible);run(20);
+mode='';T3('acts',friendActs().length===2);friendActs()[0][1]();run(60);friendActs()[1]&&0;
+receive({t:'say',from:'f',text:'سلام'});T3('log',st.chat.length>0);run(10);
+cooking=null;receive({t:'hit',from:'f',to:'me',k:'push'});T3('fall',mode==='fall');run(200);T3('up',mode==='');
+receive({t:'hit',from:'f',to:'me',k:'slap'});run(60);
+/* slot collision: the later one moves next door */
+receive({t:'leave',id:'f'});receive({t:'join',id:'g',slot:0});receive({t:'pos',from:'g',x:0,z:0,r:0,y:0,m:'',n:'گ',c:1,k:0,hn:1,f:{}});T3('moved',myN()===0);
+leave();T3('solo',myN()===0&&myHomes[0].f.sofa.visible);
+openOrder();cart={soda:2,d0:1};openOrder();close_();openTap();close_();openBin();close_();openWheel();run(400);close_();
+st.chargers={basic:1};st.batt=40;dockPhone();T3('dock',st.docked);dockPhone();T3('undock',!st.docked);
+st.bet=null;betAmt=60;for(const k of['bet','betOE','betBomb','betRPS','betCoin'])APPS[k]($('panel'));T3('left',betLeft()===100&&betStake()===60);
+st.hat=false;buyHat();T3('hat',st.hatOn);st.warm=50;run(100);openRestaurant();close_();st.bag.coffee=1;mode='';eat('coffee');run(300);
+for(const k of Object.keys(st.furn)){}
+st.x=myHomes[0].x+2.2;st.z=myHomes[0].z-4.6;mode='';run(3);
+hunt={i:0,shared:false,at:now};run(5);hunt=null;run(2);
+st.opened[0]=Date.now()-130000;tick();T3('chest gone',chests[0].gone&&chests[0].col[0]===9999);st.opened[0]=Date.now()-3600000;tick();T3('chest back',!chests[0].gone&&chests[0].col[0]===chests[0].x);
+st.furn={roof:1,wall:1,win:1};showHomes();st.x=myHomes[0].x;st.z=myHomes[0].z;mode='';for(const c of[0,1.5,3,4.5]){st.cam=c;run(3)}
+console.log('t3 ok');
